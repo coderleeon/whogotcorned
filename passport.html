@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6efe2" />
+    <meta name="description" content="Your Who Got Corned? passport: every country you beat gets a stamp." />
+    <title>Passport · Who Got Corned?</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="passport-page">
+    <div class="page page--passport">
+      <header class="masthead">
+        <a class="brand" href="index.html" aria-label="Back to Who Got Corned?">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">Who Got Corned?</span>
+            <span class="brand__sub">Backyard Cornhole Club</span>
+          </span>
+        </a>
+        <a class="back-link" href="index.html">← Back to the board</a>
+      </header>
+
+      <main class="passport">
+        <section class="passport__cover">
+          <div class="passport__cover-copy">
+            <p class="passport__kicker">Who Got Corned?</p>
+            <h1>Passport</h1>
+            <p class="passport__lead">
+              Every country you beat gets a stamp. <strong id="passport-total">0</strong>
+              so far.
+            </p>
+          </div>
+          <div class="passport__seal" aria-hidden="true">
+            <span>WGC</span>
+            <small>Backyard</small>
+          </div>
+        </section>
+
+        <section class="passport__grid" id="passport-grid" aria-label="Collected stamps"></section>
+        <p class="passport__empty" id="passport-empty" hidden>
+          No stamps yet. <a href="index.html">Go win one →</a>
+        </p>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__note">Stamps are saved in this browser.</p>
+        <div class="footer__links">
+          <a class="passport-link" href="index.html">Play</a>
+          <a class="coffee" href="support.html">☕ Buy me a coffee</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="js/passport-page.js"></script>
+  </body>
+</html>

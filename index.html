@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6efe2" />
+    <meta
+      name="description"
+      content="Who Got Corned? A one-screen 1v1 cornhole game from the backyard. Five bags, thirty seconds, instant play."
+    />
+    <title>Who Got Corned? · Backyard Cornhole</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght@9..144,500..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Who Got Corned? home">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">Who Got Corned?</span>
+            <span class="brand__sub">Backyard Cornhole Club</span>
+          </span>
+        </a>
+
+        <div class="online" title="People in the yard right now">
+          <i class="online__dot" aria-hidden="true"></i>
+          <span id="online-count">48,271</span>
+          <span class="online__word">online</span>
+        </div>
+      </header>
+
+      <section class="scorecard" aria-label="Match status">
+        <div class="stat">
+          <span class="stat__label">Streak</span>
+          <strong class="stat__value" id="streak">0</strong>
+        </div>
+
+        <div class="timer" id="timer-wrap" role="timer" aria-label="Time left">
+          <span class="timer__num" id="timer">30</span>
+          <span class="timer__unit">sec</span>
+        </div>
+
+        <div class="stat stat--end">
+          <span class="stat__label">Bags</span>
+          <span class="bag-dots" id="bag-dots" aria-label="Bags left"></span>
+        </div>
+      </section>
+
+      <div class="rival-row">
+        <div class="rival" id="rival">
+          <span class="rival__flag" id="rival-flag"></span>
+          <span class="rival__name" id="rival-name">Stranger</span>
+          <span class="rival__tag" id="rival-tag">live</span>
+        </div>
+      </div>
+
+      <main class="stage" id="stage">
+        <canvas
+          id="game"
+          aria-label="Cornhole board. Drag back and release a bag to throw."
+        ></canvas>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="hint" id="hint">Drag anywhere · pull back · release</div>
+      </main>
+
+      <footer class="footer">
+        <p class="footer__note">No signup. No lobby. Just bags.</p>
+        <div class="footer__links">
+          <a class="passport-link" href="passport.html">
+            Passport <strong id="passport-count">0</strong>
+          </a>
+          <a class="coffee" href="support.html">
+            <span aria-hidden="true">☕</span> Buy me a coffee
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <section class="result" id="result" hidden>
+      <div
+        class="result__card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="result-title"
+      >
+        <p class="result__kicker" id="result-kicker">Time!</p>
+        <h1 class="result__title" id="result-title">You win</h1>
+
+        <div class="result__boards">
+          <article class="result__side result__side--you">
+            <header class="result__meta">
+              <span class="result__flag result__flag--you" aria-hidden="true"></span>
+              <span class="result__who">You</span>
+            </header>
+            <canvas id="you-board" class="mini" aria-label="Your board"></canvas>
+            <p class="result__points"><strong id="you-points">0</strong> pts</p>
+          </article>
+
+          <article class="result__side result__side--them">
+            <header class="result__meta">
+              <span class="result__flag" id="them-flag"></span>
+              <span class="result__who" id="them-name">Stranger</span>
+            </header>
+            <canvas id="them-board" class="mini" aria-label="Their board"></canvas>
+            <p class="result__points"><strong id="them-points">0</strong> pts</p>
+          </article>
+        </div>
+
+        <p class="result__note" id="result-note"></p>
+
+        <div class="stamp-area">
+          <div class="stamp" id="stamp" hidden>
+            <span class="stamp__label">Passport</span>
+            <span class="stamp__country" id="stamp-country">Brazil</span>
+            <span class="stamp__score" id="stamp-score">8 – 5</span>
+            <span class="stamp__date" id="stamp-date">15 DEC 2026</span>
+          </div>
+          <p class="stamp-miss" id="stamp-miss" hidden>No stamp this time.</p>
+          <a class="stamp-link" href="passport.html">
+            Open passport · <strong id="stamp-count">0</strong> stamped →
+          </a>
+        </div>
+
+        <p class="result__streak">
+          Streak <strong id="result-streak">0</strong>
+        </p>
+        <button class="btn" id="play-again" type="button">Play Again</button>
+        <a class="result__coffee" href="support.html">☕ Buy me a coffee</a>
+      </div>
+    </section>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

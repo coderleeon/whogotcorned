@@ -1,0 +1,12 @@
+{
+  "name": "cornhole-1v1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One-screen 1v1 cornhole with canvas flick physics.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
+    "test": "node tests/run-tests.mjs"
+  }
+}
