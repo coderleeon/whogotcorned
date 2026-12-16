@@ -835,6 +835,22 @@ body::after {
   outline-offset: 3px;
 }
 
+.btn--ghost {
+  height: 46px;
+  margin-top: 10px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.btn--ghost:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
 .result__coffee {
   display: inline-block;
   margin-top: 12px;

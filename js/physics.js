@@ -24,6 +24,7 @@ export function createBag(owner, index, overrides = {}) {
     settled: false,
     inHole: false,
     holeProgress: 0,
+    age: 0,
   };
 }
 
@@ -132,6 +133,7 @@ function checkHole(bag) {
 
 export function stepBag(bag, dt) {
   if (!bag.launched) return;
+  bag.age += dt;
 
   if (bag.inHole) {
     bag.holeProgress = Math.min(1, bag.holeProgress + dt * 2.6);
@@ -193,6 +195,8 @@ export function resolveBagCollisions(bags) {
     for (let j = i + 1; j < bags.length; j += 1) {
       const b = bags[j];
       if (!b.launched || b.inHole) continue;
+      // Give a fresh throw a moment to clear the launch line.
+      if (a.age < 0.2 || b.age < 0.2) continue;
       if (Math.abs(a.z - b.z) > 12) continue;
 
       const dx = b.x - a.x;
