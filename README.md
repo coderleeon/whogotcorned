@@ -77,7 +77,7 @@ Flag emoji do not render on Windows, so the UI loads small PNG flags from `flagc
 
 ## Coffee page
 
-The footer and result screen link to `support.html`. The tip button points at <https://buymeacoffee.com/aayushiiii>.
+The footer and result screen link to `support.html`. The tip button points at <https://buymeacoffee.com/leeonjohnwc>.
 
 ## Real-player pairing
 
